@@ -1,0 +1,157 @@
+.picker {
+  display: grid;
+  position: relative;
+  gap: 6px;
+  min-width: 0;
+  font-size: 14px;
+  color: #ddcec5;
+}
+.pickerButton {
+  justify-content: space-between;
+  font-weight: 400;
+  color: var(--ink);
+}
+.picker button[aria-expanded="true"] {
+  border-color: #ff975b;
+  background-color: #ff82211c;
+}
+.popup,
+.menu {
+  background: linear-gradient(155deg, #392117, #1c0e09 85%);
+  border: 1px solid #85503a;
+  box-shadow:
+    inset 0 1px #ffdfc636,
+    0 16px 38px #08020096;
+}
+.popup {
+  z-index: 8;
+  border-radius: 14px;
+  padding: 5px;
+  width: max-content;
+  min-width: max(100%, 174px);
+  color: #fff5ee;
+}
+.popup [role="listbox"] {
+  outline: none;
+}
+.popup [role="option"] {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 10px;
+  border-radius: 9px;
+  padding: 10px 12px;
+  cursor: pointer;
+}
+.popup [aria-selected="true"],
+.calendar > button,
+.rdp-today {
+  color: #ffa574;
+}
+.popup .current,
+.rdp-day_button:hover {
+  background: #ff874323;
+}
+.calendar {
+  padding: 12px;
+  width: min(302px, calc(100vw - 64px));
+  min-width: 0;
+}
+.calendar .rdp-root {
+  position: relative;
+}
+.calendar nav {
+  position: absolute;
+  top: 0;
+  right: 0;
+  background: none;
+  padding: 0;
+}
+.calendar nav button {
+  min-height: 32px;
+  width: 32px;
+  padding: 0;
+  background: #ffffff0c;
+}
+.calendar nav svg {
+  fill: #ffe1cc;
+}
+.rdp-month_caption {
+  height: 38px;
+  display: flex;
+  align-items: center;
+  font-weight: 600;
+}
+.calendar table {
+  width: 100%;
+  table-layout: fixed;
+  text-align: center;
+  font-variant-numeric: tabular-nums;
+}
+.calendar th {
+  font-size: 12px;
+  color: var(--muted);
+  font-weight: 450;
+}
+.rdp-day_button {
+  width: 100%;
+  background: none;
+  border: none;
+  padding: 0;
+  min-height: 34px;
+  font-weight: 450;
+}
+.rdp-outside {
+  color: #aa968b;
+}
+.rdp-selected button,
+.player button:first-of-type {
+  background: linear-gradient(#ff924c, #fc6922);
+  color: #241006;
+  font-weight: 650;
+  box-shadow: 0 2px 10px #de490434;
+}
+.calendar > button {
+  width: 100%;
+  margin-top: 6px;
+}
+.player {
+  display: flex;
+  align-items: center;
+  gap: 9px;
+  padding: 8px;
+  border: var(--line);
+  background: #41251975;
+  border-radius: 15px;
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+.player button {
+  min-height: 36px;
+  width: 36px;
+  padding: 0;
+  border-radius: 50%;
+}
+.player input {
+  padding: 0;
+  flex: 1;
+  accent-color: #fc6922;
+  cursor: pointer;
+}
+.player audio {
+  display: none;
+}
+dialog:has(.popup) {
+  scrollbar-color: #a15937 #20110b;
+}
+@media (max-width: 760px) {
+  .sort span {
+    display: none;
+  }
+  .popup [role="option"] {
+    min-height: 44px;
+  }
+  .calendar {
+    width: min(302px, calc(100vw - 40px));
+  }
+}
